@@ -1,0 +1,217 @@
+HTML
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#315c45" />
+    <meta name="description" content="Demo toko online Ruang Rona untuk portofolio pribadi; produk dan transaksi hanya simulasi." />
+    <title>Ruang Rona — Demo toko online portofolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23315c45'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fbfaf7' font-family='Georgia,serif' font-style='italic' font-size='15'%3Err%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="storefront-utils.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><span>Demo portofolio — produk, harga, ongkir, dan transaksi hanya simulasi.</span><a href="#produk">Jelajahi demo</a></div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Ruang Rona, beranda"><span class="brand-mark" aria-hidden="true">rr</span><span>ruang<span class="brand-light">rona</span></span></a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#produk">Belanja</a>
+        <a class="nav-link" href="#proyek">Proyek</a>
+        <a class="nav-link" href="#faq">Info demo</a>
+      </nav>
+      <button class="bag-button" type="button" aria-label="Tas belanja">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
+        <span class="bag-label">Tas</span><span class="bag-count" id="bag-count" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Pilihan kecil, rasa besar</span>
+          <h1 id="hero-title">Buat harimu<br />lebih <em>berwarna.</em></h1>
+          <p>Jelajahi contoh toko online dengan pencarian, favorit, detail produk, dan checkout simulasi.</p>
+          <a class="hero-cta" href="#produk">Jelajahi koleksi <span aria-hidden="true">↘</span></a>
+          <div class="hero-note"><span class="demo-dot" aria-hidden="true"></span> Proyek mandiri · frontend demo</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Ruang santai bernuansa hangat dengan dekorasi pilihan">
+          <div class="hero-sticker"><span>good<br />things<br />inside</span><span class="sticker-star">✳</span></div>
+          <div class="hero-caption"><span>01 / 03</span><span>Kurasi untuk hidup yang lebih baik</span></div>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">✳</div>
+      </section>
+      <section class="catalog section-wrap" id="produk" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">Koleksi pilihan</span><h2 id="catalog-title">Temukan favoritmu</h2></div>
+          <p class="catalog-intro">Data produk, harga, dan rating<br class="desktop-break" /> adalah konten contoh.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="category-list" id="category-list" aria-label="Filter kategori"></div>
+          <div class="catalog-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+              <input id="search-input" type="search" placeholder="Cari produk..." autocomplete="off" aria-label="Cari produk" />
+              <kbd>/</kbd>
+            </label>
+            <label class="sort-box">Urutkan
+              <select id="sort-select" aria-label="Urutkan produk">
+                <option value="featured">Rekomendasi</option>
+                <option value="price-low">Harga terendah</option>
+                <option value="price-high">Harga tertinggi</option>
+                <option value="name">Nama A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="result-summary" id="result-summary" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span><h3>Belum menemukan yang cocok</h3>
+          <p>Coba kata kunci lain atau pilih kategori berbeda.</p>
+          <button class="reset-button" id="reset-button" type="button">Lihat semua produk</button>
+        </div>
+      </section>
+      <section class="story" id="tentang">
+        <div class="story-symbol" aria-hidden="true">✳</div>
+        <div><span class="eyebrow">Sedikit tentang kami</span><h2>Hal baik dimulai<br />dari hal yang <em>sederhana.</em></h2></div>
+        <p>Ruang Rona adalah konsep brand fiktif untuk demo portofolio ini. Produk, cerita brand, ulasan, dan informasi toko hanya contoh tampilan.</p>
+      </section>
+      <section class="project-overview section-wrap" id="proyek" aria-labelledby="project-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">Portofolio pribadi</span><h2 id="project-title">Tentang proyek</h2></div>
+          <p class="catalog-intro">Konsep storefront statis<br class="desktop-break" /> dengan interaksi frontend.</p>
+        </div>
+        <p class="project-intro">Ruang Rona adalah proyek mandiri untuk mendemonstrasikan pengalaman menjelajah katalog dan alur belanja di browser. Proyek ini bukan toko aktif.</p>
+        <div class="project-facts">
+          <article><h3>Teknologi</h3><p>HTML, CSS, dan JavaScript tanpa framework.</p></article>
+          <article><h3>Fitur yang didemokan</h3><p>Pencarian, filter, pengurutan, favorit, detail produk, keranjang, dan checkout simulasi.</p></article>
+          <article><h3>Batasan demo</h3><p>Tidak ada backend, pesanan nyata, pengiriman, atau payment gateway. Data produk, rating, dan tarif hanya contoh.</p></article>
+        </div>
+      </section>
+      <section class="faq section-wrap" id="faq" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">Informasi proyek</span><h2 id="faq-title">Pertanyaan umum</h2></div>
+          <p class="catalog-intro">Semua informasi berikut<br class="desktop-break" /> hanya berlaku untuk demo.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Apakah ini toko online aktif?</summary>
+            <p>Bukan. Ini proyek frontend mandiri untuk portofolio. Produk dan harga hanya data contoh; pesanan tidak dibuat.</p>
+          </details>
+          <details>
+            <summary>Apakah ongkir dan voucher bisa digunakan?</summary>
+            <p>Tidak. Ongkir Reguler/Ekspres dan kode DEMO10 adalah simulasi untuk memperlihatkan alur checkout.</p>
+          </details>
+          <details>
+            <summary>Apakah pembayaran diproses?</summary>
+            <p>Tidak. Pilihan transfer, QRIS, e-wallet, dan COD hanya contoh antarmuka. Tidak ada API atau payment gateway yang terhubung.</p>
+          </details>
+          <details>
+            <summary>Bagaimana data formulir digunakan?</summary>
+            <p>Data checkout dan email newsletter tidak dikirim atau disimpan. Favorit dan tas hanya disimpan lokal di browser sebagai state demo.</p>
+          </details>
+        </div>
+      </section>
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <div class="newsletter-inner">
+          <div>
+            <span class="eyebrow">Interaksi demo</span>
+            <h2 id="newsletter-title">Coba formulir newsletter</h2>
+            <p>Simulasi berlangganan untuk menunjukkan state formulir. Email tidak dikirim atau disimpan.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form">
+            <label for="newsletter-email">Alamat email</label>
+            <div class="newsletter-controls">
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+              <button class="primary-button" type="submit">Coba daftar</button>
+            </div>
+            <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">rr</span><span>ruang<span class="brand-light">rona</span></span></a>
+      <span>Proyek mandiri · demo frontend portofolio.</span><span>© <span id="copyright-year"></span> Ruang Rona</span>
+    </footer>
+    <div class="app-notice" id="app-notice" role="alert" hidden>
+      <span id="app-notice-text"></span>
+      <button class="notice-close" id="notice-close" type="button" aria-label="Tutup pemberitahuan">×</button>
+    </div>
+    <dialog class="side-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="dialog-header">
+        <h2 id="cart-title">Tas belanja</h2>
+        <button class="dialog-close" type="button" data-close-dialog="cart-dialog" aria-label="Tutup tas belanja">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-row"><span>Subtotal</span><strong id="cart-subtotal">Rp 0</strong></div>
+        <p>Ongkir dan biaya lain dihitung pada tahap berikutnya.</p>
+        <button class="primary-button" id="checkout-open" type="button" disabled>Lanjut ke checkout</button>
+      </div>
+    </dialog>
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <button class="dialog-close product-dialog-close" type="button" data-close-dialog="product-dialog" aria-label="Tutup detail produk">×</button>
+      <div id="product-detail-content"></div>
+    </dialog>
+    <dialog class="product-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="dialog-header">
+        <h2 id="checkout-title">Checkout</h2>
+        <button class="dialog-close" type="button" data-close-dialog="checkout-dialog" aria-label="Tutup checkout">×</button>
+      </div>
+      <p class="checkout-disclaimer">Demo frontend: ongkir dan metode pembayaran di bawah hanya simulasi. Data pelanggan tidak disimpan, pesanan tidak dikirim, dan pembayaran tidak diproses. Hubungkan API backend dan payment gateway sebelum digunakan untuk transaksi nyata.</p>
+      <div class="checkout-summary" id="checkout-summary" aria-live="polite" aria-atomic="true"></div>
+      <form class="checkout-form" id="checkout-form">
+        <label>Nama lengkap<input name="name" autocomplete="name" required maxlength="100" /></label>
+        <label>Nomor telepon<input name="phone" type="tel" autocomplete="tel" required maxlength="30" /></label>
+        <label>Alamat jalan dan nomor rumah<textarea name="address" autocomplete="street-address" rows="2" required maxlength="300"></textarea></label>
+        <div class="address-fields">
+          <label>Kecamatan<input name="district" autocomplete="address-level3" required maxlength="80" /></label>
+          <label>Kota/kabupaten<input name="city" autocomplete="address-level2" required maxlength="80" /></label>
+          <label>Provinsi<input name="province" autocomplete="address-level1" required maxlength="80" /></label>
+          <label>Kode pos<input name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Masukkan kode pos 5 digit." required /></label>
+        </div>
+        <label>Catatan untuk kurir (opsional)<textarea name="deliveryNote" rows="2" maxlength="200"></textarea></label>
+        <label>Metode pengiriman (simulasi)
+          <select id="delivery-method" name="delivery" required>
+            <option value="regular">Reguler — Rp 12.000, estimasi 3–5 hari</option>
+            <option value="express">Ekspres — Rp 25.000, estimasi 1–2 hari</option>
+          </select>
+        </label>
+        <div class="promo-box">
+          <label for="coupon-code">Kode promo demo</label>
+          <p>Gunakan <strong>DEMO10</strong> untuk potongan simulasi 10% dari subtotal.</p>
+          <div class="promo-controls">
+            <input id="coupon-code" name="coupon" autocomplete="off" maxlength="20" />
+            <button class="secondary-button" id="apply-coupon" type="button">Pakai kode</button>
+            <button class="secondary-button" id="remove-coupon" type="button" hidden>Hapus</button>
+          </div>
+          <p class="promo-message" id="coupon-message" role="status" aria-live="polite"></p>
+        </div>
+        <label>Metode pembayaran (simulasi)
+          <select name="payment" required>
+            <option value="bank-transfer">Transfer bank</option>
+            <option value="qris">QRIS</option>
+            <option value="e-wallet">E-wallet</option>
+            <option value="cod">COD (bayar di tempat)</option>
+          </select>
+        </label>
+        <div class="checkout-actions">
+          <button class="secondary-button" type="button" data-close-dialog="checkout-dialog">Kembali</button>
+          <button class="primary-button" type="submit">Tinjau checkout demo</button>
+        </div>
+      </form>
+      <p class="checkout-result" id="checkout-result" role="status" hidden></p>
+      <section class="checkout-confirmation" id="checkout-confirmation" aria-labelledby="checkout-confirmation-title" tabindex="-1" hidden>
+        <h3 id="checkout-confirmation-title">Tinjau ringkasan checkout</h3>
+        <p class="checkout-disclaimer">Ini hanya pratinjau. Belum ada pesanan yang dibuat atau dikirim.</p>
+        <div id="checkout-review-content"></div>
+        <button class="secondary-button" id="edit-checkout" type="button">Ubah data checkout</button>
+      </section>
+    </dialog>
+  </body>
+</html>
